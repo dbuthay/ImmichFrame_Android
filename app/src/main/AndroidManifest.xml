@@ -41,6 +41,11 @@
             android:name=".SettingsActivity"
             android:exported="false" />
         <activity
+            android:name=".AdminActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/MyTheme.NoActionBar" />
+        <activity
             android:name=".ActiveScheduleActivity"
             android:exported="false"
             android:theme="@style/MyTheme.NoActionBar" />
