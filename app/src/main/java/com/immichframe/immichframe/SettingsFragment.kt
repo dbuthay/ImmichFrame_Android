@@ -61,6 +61,10 @@ class SettingsFragment : PreferenceFragmentCompat() {
             adminActiveSchedule?.isVisible = value
             true
         }
+        findPreference<Preference>("serverAdmin")?.setOnPreferenceClickListener {
+            startActivity(Intent(requireContext(), AdminActivity::class.java))
+            true
+        }
         editActiveSchedule?.setOnPreferenceClickListener {
             startActivity(Intent(requireContext(), ActiveScheduleActivity::class.java))
             true

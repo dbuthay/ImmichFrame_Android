@@ -10,6 +10,10 @@
             android:defaultValue=""
             android:key="authSecret"
             android:title="Authorization Secret" />
+        <Preference
+            android:key="serverAdmin"
+            android:summary="Change the server's settings, shared by every frame. Needs the admin password."
+            android:title="Server Admin" />
     </PreferenceCategory>
 
     <PreferenceCategory android:title="Display Options">
