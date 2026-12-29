@@ -17,7 +17,7 @@
         android:largeHeap="true"
         android:banner="@mipmap/immich_banner"
         android:icon="@mipmap/immich_frame"
-        android:label="ImmichFrame"
+        android:label="${appLabel}"
         android:roundIcon="@mipmap/immich_frame_round"
         android:theme="@style/MyTheme.NoActionBar"
         android:usesCleartextTraffic="true"
@@ -29,7 +29,7 @@
             android:name=".ScreenSaverService"
             android:exported="true"
             android:icon="@mipmap/immich_frame"
-            android:label="ImmichFrame"
+            android:label="${appLabel}"
             android:permission="android.permission.BIND_DREAM_SERVICE">
             <intent-filter>
                 <action android:name="android.service.dreams.DreamService" />

@@ -33,9 +33,16 @@ android {
         targetSdk = 36
         versionCode = 52
         versionName = "1.0.52.0"
+        manifestPlaceholders["appLabel"] = "ImmichFrame"
     }
 
     buildTypes {
+        // Own app ID and name, so a debug build installs next to the store app.
+        debug {
+            applicationIdSuffix = ".dbuthay"
+            versionNameSuffix = "-dbuthay"
+            manifestPlaceholders["appLabel"] = "ImmichFrame (dbuthay)"
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true

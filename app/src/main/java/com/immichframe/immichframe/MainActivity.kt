@@ -212,7 +212,14 @@ class MainActivity : AppCompatActivity() {
             onSettingsCommand = { runOnUiThread { settingsAction() } },
             onBrightnessCommand = { brightness -> runOnUiThread { screenBrightnessAction(brightness) } },
         )
-        rcpServer.start()
+        try {
+            rcpServer.start()
+        } catch (e: java.io.IOException) {
+            // Port 53287 is taken, e.g. by another ImmichFrame build on this device.
+            // Keep the frame running; only remote commands are unavailable.
+            Log.w("ImmichFrame", "Remote commands unavailable: ${e.message}")
+            Toast.makeText(this, "Remote commands unavailable: port in use", Toast.LENGTH_LONG).show()
+        }
 
         registerReceiver(
             screenStateReceiver,
